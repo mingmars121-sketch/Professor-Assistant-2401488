@@ -1,0 +1,53 @@
+import random
+
+print("Welcome to professor assistant version 1.0.")
+
+name = input("Please Enter Your Name: ")
+print(f"Hello Professor {name}, I am here to help you create exams from a question bank.")
+
+while True:
+    choice = input("Do you want me to help you create an exam (Yes to proceed | No to quit the program)? ").strip().lower()
+
+    if choice == "no":
+        print(f"Thank you Professor {name}. Have a good day!")
+        break
+
+    elif choice == "yes":
+        
+        # Remove quotes automatically
+        path = input("Please Enter the Path to the Question Bank: ").strip().replace('"', "")
+
+        try:
+            with open(path, "r") as file:
+                lines = file.readlines()
+
+            print("Yes, the path you provided includes questions and answers.")
+
+            question_answer_pairs = []
+            for i in range(0, len(lines), 2):
+                question = lines[i].strip()
+                if i + 1 < len(lines):
+                    answer = lines[i + 1].strip()
+                else:
+                    answer = ""
+                question_answer_pairs.append((question, answer))
+
+            num = int(input("How many question-answer pairs do you want to include in your exam? "))
+
+            selected = random.sample(question_answer_pairs, num)
+
+            # Remove quotes automatically
+            save_path = input("Where do you want to save your exam? ").strip().replace('"', "")
+
+            with open(save_path, "w") as out:
+                for q, a in selected:
+                    out.write(q + "\n")
+                    out.write(a + "\n\n")
+
+            print(f"Congratulations Professor {name}. Your exam is created and saved in {save_path}.")
+
+        except FileNotFoundError:
+            print("The file path you entered does not exist. Please try again.")
+
+    else:
+        print("Invalid choice! Please type Yes or No.")
